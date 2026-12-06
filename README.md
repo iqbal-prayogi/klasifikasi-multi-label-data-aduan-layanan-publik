@@ -97,7 +97,7 @@ Pembagian data latih menjadi 5 lipatan dilakukan menggunakan **`GroupKFold(n_spl
 
 ## 4. Hasil Eksperimen & Evaluasi Model
 
-![Perbandingan Model dan Heatmap 8 Metrik Evaluasi](assets/02_perbandingan_model.png)
+![Perbandingan Model dan Heatmap 8 Metrik Evaluasi](assets/04_perbandingan_model.png)
 
 ### Tabel 1. Perbandingan Lengkap 10 Tahapan Pemodelan (5-Fold GroupKFold OOF)
 
