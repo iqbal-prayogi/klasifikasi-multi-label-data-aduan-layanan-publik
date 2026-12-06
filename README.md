@@ -142,7 +142,7 @@ Pembagian data latih menjadi 5 lipatan dilakukan menggunakan **`GroupKFold(n_spl
 
 ## 5. Analisis Distribusi Prediksi Data Uji (`submission.csv`)
 
-![Distribusi Prediksi Data Uji dan Co-Occurrence Pilar](assets/04_distribusi_prediksi_uji%20(1).png)
+![Distribusi Prediksi Data Uji dan Co-Occurrence Pilar](assets/03_distribusi_prediksi_uji%20(1).png)
 
 Hasil inferensi model final pada **34.687 komentar data uji** menunjukkan sebaran label yang proporsional:
 
