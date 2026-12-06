@@ -169,9 +169,9 @@ Hasil inferensi model final pada **34.687 komentar data uji** menunjukkan sebara
 ├── klasifikasi_multilabel_pipeline.ipynb     # Notebook utama end-to-end pipeline
 ├── laporan_proyek.pdf                        # Laporan ilmiah proyek
 ├── assets/
-│   ├── 02_perbandingan_model.png             # Grafik progres & heatmap 8 metrik evaluasi
-│   ├── 03_evaluasi_per_pilar.png             # Performa per pilar & kalibrasi threshold
-│   └── 04_distribusi_prediksi_uji (1).png    # Distribusi prediksi uji & co-occurrence
+│   ├── perbandingan_model.png                # Grafik progres & heatmap 8 metrik evaluasi
+│   ├── evaluasi_per_pilar.png                # Performa per pilar & kalibrasi threshold
+│   └── distribusi_prediksi_uji (1).png       # Distribusi prediksi uji & co-occurrence
 ├── results/
 │   ├── rekap_evaluasi_model.csv              # Rekap metrik 10 tahapan pemodelan
 │   ├── rekap_evaluasi_pilar.csv              # Rincian threshold & metrik 9 pilar
