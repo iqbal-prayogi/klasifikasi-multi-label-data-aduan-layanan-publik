@@ -121,7 +121,7 @@ Pembagian data latih menjadi 5 lipatan dilakukan menggunakan **`GroupKFold(n_spl
 
 ---
 
-![Evaluasi Rinci per Pilar dan Kalibrasi Threshold](assets/03_evaluasi_per_pilar.png)
+![Evaluasi Rinci per Pilar dan Kalibrasi Threshold](assets/evaluasi_per_pilar.png)
 
 ### Tabel 2. Rincian Performa Model Final per Pilar Layanan Publik
 
@@ -142,7 +142,7 @@ Pembagian data latih menjadi 5 lipatan dilakukan menggunakan **`GroupKFold(n_spl
 
 ## 5. Analisis Distribusi Prediksi Data Uji (`submission.csv`)
 
-![Distribusi Prediksi Data Uji dan Co-Occurrence Pilar](assets/03_distribusi_prediksi_uji%20(1).png)
+![Distribusi Prediksi Data Uji dan Co-Occurrence Pilar](assets/distribusi_prediksi_uji.png)
 
 Hasil inferensi model final pada **34.687 komentar data uji** menunjukkan sebaran label yang proporsional:
 
