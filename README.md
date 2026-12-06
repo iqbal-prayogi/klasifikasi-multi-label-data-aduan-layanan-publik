@@ -5,9 +5,8 @@
 ![HuggingFace](https://img.shields.io/badge/HuggingFace-IndoBERTweet-FFD21E?logo=huggingface&logoColor=black)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-True%20Stacking-F7931E?logo=scikitlearn&logoColor=white)
 ![LightGBM](https://img.shields.io/badge/LightGBM-Gradient%20Boosting-2E7D32)
-![Competition](https://img.shields.io/badge/ACTION%202026-Tim%20GapengenUAS-6D28D9)
 
-Repositori ini berisi implementasi lengkap *pipeline* pemrosesan bahasa alami (*Natural Language Processing*) dan pembelajaran mesin milik **Tim GapengenUAS** untuk kompetisi **ACTION 2026**. Proyek ini menyelesaikan permasalahan **klasifikasi teks multi-label** aduan masyarakat pada komentar media sosial Indonesia ke dalam **9 pilar layanan publik** melalui integrasi fitur leksikal berdimensi tinggi, *fine-tuning* model Transformer bahasa Indonesia (**IndoBERTweet**), pembelajaran tingkat kedua (**True Stacking Hybrid Meta-Learner**), serta adaptasi domain semi-terawasi (**Pseudo-Labeling**).
+Repositori ini berisi implementasi lengkap *pipeline* pemrosesan bahasa alami (*Natural Language Processing*) dan pembelajaran mesin yang disusun sebagai proyek tugas mata kuliah. Proyek ini menyelesaikan permasalahan **klasifikasi teks multi-label** aduan masyarakat pada komentar media sosial Indonesia ke dalam **9 pilar layanan publik** melalui integrasi fitur leksikal berdimensi tinggi, *fine-tuning* model Transformer bahasa Indonesia (**IndoBERTweet**), pembelajaran tingkat kedua (**True Stacking Hybrid Meta-Learner**), serta adaptasi domain semi-terawasi (**Pseudo-Labeling**).
 
 ---
 
@@ -19,7 +18,6 @@ Repositori ini berisi implementasi lengkap *pipeline* pemrosesan bahasa alami (*
 - [4. Hasil Eksperimen & Evaluasi Model](#4-hasil-eksperimen--evaluasi-model)
 - [5. Analisis Distribusi Prediksi Data Uji (`submission.csv`)](#5-analisis-distribusi-prediksi-data-uji-submissioncsv)
 - [6. Struktur Direktori Repositori](#6-struktur-direktori-repositori)
-- [7. Panduan Reproduksi & Eksekusi](#7-panduan-reproduksi--eksekusi)
 
 ---
 
@@ -168,33 +166,15 @@ Hasil inferensi model final pada **34.687 komentar data uji** menunjukkan sebara
 ## 6. Struktur Direktori Repositori
 
 ```text
-├── ACTION2026_DataMining_GapengenUAS_Notebook.ipynb   # Notebook utama end-to-end pipeline
-├── laporan_proyek_action2026.pdf                      # Laporan ilmiah proyek
+├── klasifikasi_multilabel_pipeline.ipynb     # Notebook utama end-to-end pipeline
+├── laporan_proyek.pdf                        # Laporan ilmiah proyek
 ├── assets/
-│   ├── 02_perbandingan_model.png                      # Grafik progres & heatmap 8 metrik evaluasi
-│   ├── 03_evaluasi_per_pilar.png                      # Performa per pilar & kalibrasi threshold
-│   └── 04_distribusi_prediksi_uji.png                 # Distribusi prediksi uji & co-occurrence
+│   ├── 02_perbandingan_model.png             # Grafik progres & heatmap 8 metrik evaluasi
+│   ├── 03_evaluasi_per_pilar.png             # Performa per pilar & kalibrasi threshold
+│   └── 04_distribusi_prediksi_uji (1).png    # Distribusi prediksi uji & co-occurrence
 ├── results/
-│   ├── rekap_evaluasi_model.csv                       # Rekap metrik 10 tahapan pemodelan
-│   ├── rekap_evaluasi_pilar.csv                       # Rincian threshold & metrik 9 pilar
-│   └── submission.csv                                 # Prediksi final 34.687 data uji
-└── README.md                                          # Dokumentasi utama repositori
+│   ├── rekap_evaluasi_model.csv              # Rekap metrik 10 tahapan pemodelan
+│   ├── rekap_evaluasi_pilar.csv              # Rincian threshold & metrik 9 pilar
+│   └── submission.csv                        # Prediksi final 34.687 data uji
+└── README.md                                 # Dokumentasi utama repositori
 ```
-
----
-
-## 7. Panduan Reproduksi & Eksekusi
-
-1. **Siapkan Lingkungan Google Colab (GPU):**
-   - Buka `ACTION2026_DataMining_GapengenUAS_Notebook.ipynb` di Google Colab.
-   - Aktifkan akselerator GPU melalui **Runtime > Change runtime type > T4 GPU**.
-2. **Instalasi Dependensi (jika dijalankan secara lokal):**
-   ```bash
-   pip install numpy pandas scikit-learn scipy lightgbm torch transformers matplotlib seaborn
-   ```
-3. **Urutan Eksekusi Pipeline:**
-   - **Tahap 1:** Pemuatan dataset (`train.csv`, `test.csv`, `sample_submission.csv`), pembersihan teks, validasi `5-Fold GroupKFold`, ekstraksi TF-IDF 210.000 fitur, dan pelatihan Base Model 1 (`Logistic Regression`).
-   - **Tahap 2:** Ekstraksi kamus leksikon domain (`LEX`) 9 pilar dan agregasi konteks unggahan induk (`fitur_caption`).
-   - **Tahap 3:** *Fine-tuning* Base Model 3 (`indolem/indobertweet-base-uncased`) pada GPU T4 dengan penyimpanan otomatis *checkpoint* per *fold*.
-   - **Tahap 4:** Reduksi dimensi `TruncatedSVD(200)` untuk pelatihan Base Model 2 (`LightGBM`), pembentukan 144 fitur meta, pelatihan *True Stacking Hybrid Meta-Learner* (`LR + HGB + LGBM`), dan *Pseudo-Labeling*.
-   - **Tahap 5:** Evaluasi menyeluruh 8 metrik OOF, kalibrasi *threshold* per pilar, serta ekspor `rekap_evaluasi_model.csv`, `rekap_evaluasi_pilar.csv`, dan `submission.csv`.
